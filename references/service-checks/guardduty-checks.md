@@ -50,8 +50,9 @@ for the source record and Apache 2.0 terms.
 - **Severity**: 🔴 HIGH | **Pillar**: Security
 
 ## Check: GD_008 — Finding Export
-- **API**: `aws guardduty describe-publishing-destination`
-- **Pass**: Findings exported to S3 for long-term retention
-- **Fail**: No export destination configured
+- **API**: `aws guardduty list-publishing-destinations` for the detector, followed by `describe-publishing-destination` with the detector and destination IDs when needed. Select only destination type and status.
+- **Pass**: An applicable S3 destination is in `PUBLISHING` status.
+- **Fail**: Where long-term export is required, complete evidence shows no destination or only failed or stopped exports.
+- **Not assessed**: Destination inventory or access is incomplete, or a newly configured export has not reached a conclusive status. **Not applicable**: Long-term export is confirmed out of scope.
 - **Severity**: 🟢 IMPROVEMENT | **Pillar**: Security, Operational Excellence
 - **Note**: Export is retention evidence. Use [SEC_001](../security-evidence.md#check-sec_001--security-alert-routing) to assess notifications and ownership.
