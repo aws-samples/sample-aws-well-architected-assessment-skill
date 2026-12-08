@@ -29,7 +29,8 @@ checks assess AWS Shield Advanced (the paid Anti-DDoS subscription) and its prot
 - **Note**: Only applicable when SHLD_001 is ACTIVE.
 
 ## Check: SHLD_004 — WAF Pairing for Layer-7 DDoS
-- **API**: correlate with WAF_001 (rate-based rules on protected resources)
-- **Pass**: Shield-protected public resources also have WAF with rate-based rules (L7 mitigation)
-- **Fail**: Shield Advanced without paired WAF rate limiting
+- **Evidence**: Correlate WAF_001 and WAF_003 for applicable Layer 7 resources under Shield Advanced, and review origin exposure under SEC_003.
+- **Pass**: Applicable resources have associated WAF coverage and effective rate-based protection on required paths.
+- **Fail**: An applicable protected resource lacks required WAF coverage or effective rate limiting.
+- **Not assessed**: Associations or effective rules cannot be verified. **Not applicable**: Shield Advanced is not in use or the resource has no applicable Layer 7 check.
 - **Severity**: 🟢 IMPROVEMENT | **Pillar**: Security, Reliability

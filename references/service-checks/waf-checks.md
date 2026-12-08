@@ -21,9 +21,10 @@ Note: WAF must be assessed in two scopes:
 - **Severity**: 🟡 MEDIUM | **Pillar**: Security
 
 ## Check: WAF_003 — Rate-Based Rule
-- **API**: `aws wafv2 get-web-acl` → `.Rules[].Statement.RateBasedStatement`
-- **Pass**: At least one rate-based rule to throttle abusive clients
-- **Fail**: No rate limiting configured
+- **API**: `aws wafv2 get-web-acl`; inspect referenced customer rule groups with `get-rule-group` as needed. Evaluate scope-down statements, aggregation keys, priority, actions and overrides against the approved endpoint inventory.
+- **Pass**: Each required endpoint has an enforced rate-based rule with appropriate scope and aggregation. A terminating allow before the rule, a Count override or scope that excludes the endpoint does not satisfy enforcement.
+- **Fail**: A required path such as login or payment has no effective rate limit in the reviewed WAF configuration.
+- **Not assessed**: Path scope, control requirement or rule behavior cannot be established. Do not send test traffic as part of the assessment.
 - **Severity**: 🟡 MEDIUM | **Pillar**: Security, Reliability
 
 ## Check: WAF_004 — Logging Enabled
@@ -33,7 +34,8 @@ Note: WAF must be assessed in two scopes:
 - **Severity**: 🟡 MEDIUM | **Pillar**: Security, Operational Excellence
 
 ## Check: WAF_005 — Default Action
-- **API**: `aws wafv2 get-web-acl` → `.DefaultAction`
-- **Pass**: DefaultAction is appropriate for the model (Allow with block rules, or Block for allowlist)
-- **Fail**: Rules are all in Count mode (not actually blocking)
+- **API**: `aws wafv2 get-web-acl`; examine default action, rule priority and effective actions after overrides. Use WAF_004 to report logging coverage separately.
+- **Pass**: The default action and effective rules implement the documented model (for example, default Allow with enforcing block rules, or default Block with scoped allows).
+- **Fail**: The observed configuration contradicts the intended model, such as default Allow with monitor-only rules where enforcement is required.
+- **Not assessed**: Intended access or effective actions cannot be determined.
 - **Severity**: 🟢 IMPROVEMENT | **Pillar**: Security

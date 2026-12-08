@@ -43,9 +43,10 @@ for the source record and Apache 2.0 terms.
 - **Severity**: 🟡 MEDIUM | **Pillar**: Security
 
 ## Check: GD_007 — Unarchived Findings
-- **API**: `aws guardduty list-findings` (filter: non-archived, severity >= HIGH)
-- **Pass**: No unresolved HIGH/CRITICAL findings
-- **Fail**: Unresolved HIGH/CRITICAL findings present
+- **API**: In each authorized, supported Region with an active detector, use `aws guardduty list-findings` with `service.archived=false` and numeric `severity >= 7`. Use `get-findings` only with local filtering to a finding reference, type, severity and update time; omit resource details and descriptions.
+- **Pass**: No matching HIGH/CRITICAL findings in the complete reviewed scope. This is evidence about the detector's results, not proof that no compromise occurred.
+- **Fail**: At least one matching HIGH/CRITICAL finding. Report it for triage without declaring compromise solely from the alert.
+- **Not assessed**: Detector coverage, access or pagination is incomplete; link GD_001 if monitoring is missing.
 - **Severity**: 🔴 HIGH | **Pillar**: Security
 
 ## Check: GD_008 — Finding Export
@@ -53,3 +54,4 @@ for the source record and Apache 2.0 terms.
 - **Pass**: Findings exported to S3 for long-term retention
 - **Fail**: No export destination configured
 - **Severity**: 🟢 IMPROVEMENT | **Pillar**: Security, Operational Excellence
+- **Note**: Export is retention evidence. Use [SEC_001](../security-evidence.md#check-sec_001--security-alert-routing) to assess notifications and ownership.

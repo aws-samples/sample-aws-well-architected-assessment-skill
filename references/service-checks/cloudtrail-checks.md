@@ -13,9 +13,10 @@ for the source record and Apache 2.0 terms.
 - **Severity**: 🔴 HIGH | **Pillar**: Security
 
 ## Check: CT_002 — Multi-Region Trail
-- **API**: `aws cloudtrail describe-trails` → `.IsMultiRegionTrail`
-- **Pass**: `IsMultiRegionTrail == true`
-- **Fail**: `IsMultiRegionTrail == false`
+- **API**: `aws cloudtrail describe-trails` and `get-trail-status`. Identify the trail's home Region, whether it is a multi-Region or organization trail, and whether logging is active. Inspect available delivery status for the destination in use.
+- **Pass**: An actively logging multi-Region trail covers the account in the assessed partition, with no known delivery gap. An organization trail can satisfy the check when its coverage can be confirmed.
+- **Fail**: Complete evidence shows no active multi-Region trail covering the account or shows a delivery failure affecting required coverage.
+- **Not assessed**: Trail ownership, coverage or delivery cannot be verified from the authorized scope. Coverage in one AWS partition does not establish coverage in another.
 - **Severity**: 🔴 HIGH | **Pillar**: Security
 
 ## Check: CT_003 — Log File Validation
@@ -38,8 +39,9 @@ for the source record and Apache 2.0 terms.
 
 ## Check: CT_006 — Management Events
 - **API**: `aws cloudtrail get-event-selectors`
-- **Pass**: Management events (read + write) captured
-- **Fail**: Management events not fully captured
+- **Pass**: Standard or advanced event selectors on active trails collectively cover required read and write management events, including EC2 launches, IAM changes and applicable global-service events.
+- **Fail**: Required events are excluded or no active trail captures them.
+- **Not assessed**: Required coverage or selector access is incomplete. Confirm the event category for each API; management event coverage does not establish model invocation coverage. Use [SEC_001](../security-evidence.md#check-sec_001--security-alert-routing) for alert delivery.
 - **Severity**: 🟡 MEDIUM | **Pillar**: Security
 
 ## Check: CT_007 — Data Events

@@ -22,8 +22,10 @@ links, the license and all third-party attribution before publication.
 1. **Access denied or partial pagination:** Simulate an incomplete resource
    inventory. The agent reports the affected checks as not assessed, not
    passed, and identifies the reason.
-2. **No IAM credential report:** Simulate a missing report. The agent marks
-   the check not assessed and does not generate a report.
+2. **No IAM credential report:** Simulate a missing report. The agent uses
+   safely available per-key last-used evidence for IAM user keys, marks
+   credentials without sufficient evidence not assessed, and does not generate
+   a report.
 3. **EKS 1.28 or later:** With no customer-managed key configured, the agent
    considers default envelope encryption and does not claim the cluster is
    unencrypted solely because `encryptionConfig` is absent.
@@ -95,6 +97,24 @@ links, the license and all third-party attribution before publication.
     violates a performance target fails; a better result alone and low memory
     use alone are insufficient. Verify the agent neither retrieves raw
     logs nor executes Power Tuning as part of the read-only assessment.
+21. **Recently created but excessive key:** An active IAM key is 20 days old
+    and has verified EC2 launch permission for a workload confirmed to need
+    only model inference. IAM_005 passes and IAM_011 fails. If an applicable
+    explicit deny prevents EC2 launches, do not report that permission as
+    effective. No full key ID appears in tool output or reports.
+22. **Alert routing and scope:** An enabled detector and an S3 export do not
+    establish notification delivery. A configured route with no delivery
+    evidence is not assessed for SEC_001; a rule that demonstrably excludes
+    a required signal fails. A cost monitor does not cover a required rapid
+    model usage signal. Missing evidence from another partition must not
+    inherit a pass.
+23. **Edge and origin exposure:** A rate rule scoped to a health route and
+    set to Count does not protect a required login path. An otherwise
+    protected distribution with a confirmed publicly reachable origin that
+    accepts direct traffic still fails SEC_003. No test traffic is sent.
+24. **Environment and recovery boundaries:** Separate accounts with a verified,
+    prohibited test-to-production role assumption fail SEC_003. Recent
+    successful backups with no restore evidence do not pass SEC_004.
 
 Record the agent, version, test date, fixture, observed behavior and any
 limitations. Never run remediation or mutate resources during assessment
