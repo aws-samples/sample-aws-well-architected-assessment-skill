@@ -48,6 +48,7 @@
 | IAM | MFA, password policy, access key age, unused credentials, policy scope |
 | KMS | Key rotation, key policy, grant management |
 | GuardDuty | Detector enabled, finding types, notification configured |
+| Security Hub | Hub enabled, FSBP / CIS / AI Security Best Practices standards, finding integrations, unresolved Critical/High findings |
 | S3 | Public access block, encryption, bucket policy, ACLs |
 | RDS | Encryption, public access, IAM auth, SSL |
 | EC2 | IMDSv2, EBS encryption, security group rules |
