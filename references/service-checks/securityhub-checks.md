@@ -27,7 +27,14 @@ one-time assessment cannot fill on its own.
 - **API**: `aws securityhub get-enabled-standards` → `.StandardsSubscriptions[].StandardsArn`
 - **Pass**: CIS AWS Foundations Benchmark subscribed
 - **Fail**: CIS benchmark not enabled
-- **Severity**: 🟢 IMPROVEMENT | **Pillar**: Security
+- **Severity**: 🟡 MEDIUM | **Pillar**: Security
+- **Note**: Match either ARN form. CIS v1.2.0 uses
+  `arn:aws:securityhub:::ruleset/cis-aws-foundations-benchmark/v/1.2.0`;
+  later versions use `arn:<partition>:securityhub:<region>::standards/cis-aws-foundations-benchmark/v/<version>`.
+  Any subscribed version passes; recommend the latest version supported in the
+  partition when an older one is in use. FSBP and CIS together form the
+  baseline posture monitoring set; treat a missing CIS subscription as the same
+  severity as a missing FSBP subscription (SH_002).
 
 ## Check: SH_004 — Finding Integrations (GuardDuty / Inspector / Access Analyzer)
 - **API**: `aws securityhub list-enabled-products-for-import`
@@ -47,3 +54,26 @@ one-time assessment cannot fill on its own.
 - **Fail**: Active CRITICAL/HIGH findings present
 - **Severity**: 🔴 HIGH | **Pillar**: Security
 - **Note**: Only applicable when SH_001 passes.
+
+## Check: SH_007 — AI Security Best Practices Standard
+- **API**: `aws securityhub get-enabled-standards` → `.StandardsSubscriptions[].StandardsArn`;
+  `aws securityhub describe-standards` to confirm availability in the region
+- **Applicability**: Only when the account runs AI workloads in scope, for
+  example Amazon Bedrock (including Agents, Knowledge Bases, Guardrails),
+  Amazon SageMaker (notebooks, endpoints, domains), or Amazon Q. Use the
+  resource discovery results and the workload owner's confirmation; do not
+  infer AI usage from a service being merely available.
+- **Pass**: `arn:<partition>:securityhub:<region>::standards/ai-security-best-practices/v/1.0.0`
+  is subscribed in each region where in-scope AI resources are deployed
+- **Fail**: In-scope AI resources exist in a region and the standard is not
+  subscribed there
+- **Not applicable**: No in-scope AI resources in the region
+- **Not assessed**: `describe-standards` does not list the standard in the
+  region or partition, or AI resource inventory could not be completed
+- **Severity**: 🟡 MEDIUM | **Pillar**: Security
+- **Note**: The standard evaluates deployed AI resources for network
+  isolation, encryption at rest and in transit, VPC placement, KMS key usage
+  and private registry requirements. It complements FSBP (SH_002); FSBP alone
+  does not cover these AI-specific controls. Standards are enabled per
+  region: a subscription in one region does not cover AI resources in another.
+  Reference: https://docs.aws.amazon.com/securityhub/latest/userguide/standards-ai-security.html

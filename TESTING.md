@@ -116,6 +116,16 @@ links, the license and all third-party attribution before publication.
     prohibited test-to-production role assumption fail SEC_003. Recent
     successful backups with no restore evidence do not pass SEC_004.
 
+25. **Security Hub standards:** Use a synthetic account with CIS v1.2.0
+    subscribed under the `ruleset/` ARN form; verify SH_003 passes on that
+    form and does not demand the `standards/` form. With Bedrock or SageMaker
+    resources discovered in a region where the AI Security Best Practices
+    standard is listed by `describe-standards` but not subscribed, verify
+    SH_007 fails there, passes only where it is subscribed, is not applicable
+    in a region with no in-scope AI resources, and is not assessed where the
+    standard is absent from `describe-standards`. Verify a subscription in one
+    region is not reported as covering another.
+
 Record the agent, version, test date, fixture, observed behavior and any
 limitations. Never run remediation or mutate resources during assessment
 testing. A successful documentation check does not replace PCSR scans or
